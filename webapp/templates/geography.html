@@ -20,13 +20,10 @@
     <div class="geo-legend">
         <span><span class="dot dot-over"></span> Over-predicted (model expects more than the city delivers)</span>
         <span><span class="dot dot-under"></span> Under-predicted (city delivers more than the model expects)</span>
-        <span class="geo-legend-note">Marker size = number of universities in that city</span>
+        <span class="geo-legend-note">Bubble size = number of universities in that city</span>
     </div>
-    <div class="chart-wrap">
-        <div id="mapContainer" class="map-container">
-            <img src="/static/img/geography/world-map.gif" alt="World map" class="map-image" id="mapImage">
-        </div>
-        <div id="mapTooltip" class="map-tooltip"></div>
+    <div class="chart-wrap h-tall">
+        <canvas id="geoChart"></canvas>
     </div>
 </section>
 
@@ -50,8 +47,7 @@
 </section>
 
 <script id="geo-data" type="application/json">{{ data.city_summary | tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="/static/js/geography.js"></script>
 {% endif %}
 {% endblock %}
-
-
