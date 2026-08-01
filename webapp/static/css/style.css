@@ -507,37 +507,6 @@ main { max-width: 1600px; margin: 0 auto; padding: 40px; }
 .dot-over { background: var(--accent-negative); width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .dot-under { background: var(--accent-signal); width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 
-.map-container {
-    position: relative;
-    width: 100%;
-    line-height: 0;
-}
-.map-image { width: 100%; height: auto; display: block; border-radius: 8px; }
-.map-marker {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: transform 0.15s ease;
-}
-.map-marker:hover { transform: translate(-50%, -50%) scale(1.3); z-index: 5; }
-.marker-under { background: rgba(0, 136, 78, 0.55); border: 1.5px solid var(--accent-signal); }
-.marker-over { background: rgba(198, 57, 79, 0.55); border: 1.5px solid var(--accent-negative); }
-.map-tooltip {
-    position: absolute;
-    display: none;
-    background: var(--accent-signal-deep);
-    color: #fff;
-    font-size: 12px;
-    font-family: var(--font-mono);
-    padding: 6px 10px;
-    border-radius: 6px;
-    pointer-events: none;
-    white-space: nowrap;
-    z-index: 10;
-    box-shadow: var(--shadow-md);
-}
-
 /* ── Buttons (general) ───────────────────────────────────────────── */
 
 .btn {

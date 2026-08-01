@@ -8,6 +8,29 @@
 </section>
 
 <div class="limitation-card">
+    <span class="limitation-tag">Scope</span>
+    <h3>A deliberate scope decision, made early and for good reason</h3>
+    <p>
+        This project was originally scoped to cover <strong>all graduate courses worldwide</strong>, not just
+        Business programs. The team attempted exactly that first: scraping course-level data directly from the QS
+        official website using Selenium. That attempt surfaced the real number early &mdash;
+        <strong>39,807 courses</strong> across every discipline and country QS tracks. Running that at 10&ndash;15
+        parallel workers hit Cloudflare's bot protection almost immediately; dropping to a single worker avoided
+        detection but made the timeline infeasible without dedicated scraping infrastructure the team didn't have
+        access to for this project.
+    </p>
+    <p>
+        Rather than deliver a partial, inconsistently-scraped slice of a 39,807-course dataset, the team made a
+        clean scope decision instead: narrow to <strong>Business Graduate programs in developed countries</strong>,
+        sourced from other publicly available sites (find-mba.com, topuniversities.com, mba.today, numbeo.com &mdash;
+        see Data Sources) that don't carry the same access barriers. That's the right call &mdash; a smaller,
+        completely and reliably collected dataset produces a trustworthy model; a larger one assembled under access
+        pressure would not have. Everything else on this page describes the strength of what that narrower,
+        properly-collected scope was able to deliver.
+    </p>
+</div>
+
+<div class="limitation-card">
     <span class="limitation-tag">Foundation</span>
     <h3>Built on the most reliable signal currently available</h3>
     <p>

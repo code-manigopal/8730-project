@@ -69,3 +69,4 @@ if (img.complete) {
 } else {
     img.addEventListener("load", renderMarkers);
 }
+
