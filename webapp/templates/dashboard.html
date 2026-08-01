@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}Factors Influencing International Students — Dashboard{% endblock %}
+
+{% block content %}
+
+{% if data is none %}
+<div class="empty-state">
+    <span class="empty-mark">—</span>
+    <h2>No results yet</h2>
+    <p>Run <code>05_merge_and_regress.py</code> to fetch from MySQL / Firestore / MongoDB, refit the model, and generate <code>regression_results.json</code>.</p>
+</div>
+{% else %}
+
+<section class="page-header">
+    <h1>Factors Influencing International Students in Choosing Business Graduate Programs from Universities in Developed Countries</h1>
+    <p class="page-header-sub">A course-level regression model across {{ data.pipeline.n_universities }} universities, {{ data.pipeline.n_cities }} cities, and {{ data.pipeline.n_courses }} programs</p>
+</section>
+
+<section class="hero">
+    <div class="hero-stat">
+        <span class="hero-number" id="hero-r2">{{ "%.1f"|format(data.diagnostics.r_squared * 100) }}<span class="hero-unit">%</span></span>
+        <span class="hero-label">of variance in PG international enrolment explained</span>
+    </div>
+    <div class="hero-support">
+        <div class="support-item">
+            <span class="support-value">{{ "%.3f"|format(data.diagnostics.adj_r_squared) }}</span>
+            <span class="support-label">Adj. R&sup2;</span>
+        </div>
+        <div class="support-item">
+            <span class="support-value">{{ "%.1f"|format(data.diagnostics.f_statistic) }}</span>
+            <span class="support-label">F-statistic</span>
+        </div>
+        <div class="support-item">
+            <span class="support-value">{{ data.diagnostics.n_observations }}</span>
+            <span class="support-label">Observations</span>
+        </div>
+        <div class="support-item">
+            <span class="support-value">{{ data.diagnostics.n_predictors }}</span>
+            <span class="support-label">Predictors</span>
+        </div>
+        <div class="support-item">
+            <span class="support-value">{{ "%.0f"|format(data.diagnostics.aic) }}</span>
+            <span class="support-label">AIC</span>
+        </div>
+    </div>
+    <button id="refresh-btn" class="refresh-btn" title="Re-fetch from regression_results.json">↻ Refresh data</button>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">◆</span> Business Value <span class="panel-sub">the quality-vs-quantity question this model resolves</span></h2>
+    <p class="prep-body" style="max-width: 780px; margin-bottom: 20px;">
+        Institutions weighing whether to raise admission standards typically fear a trade-off: stricter requirements
+        might mean fewer applicants. This model shows the opposite for international postgraduate enrolment &mdash;
+        quality signals and enrolment volume move <strong>together</strong>, not against each other. High-calibre
+        international applicants specifically seek programs where academic rigor and peer quality justify the investment.
+    </p>
+    <div class="takeaway-grid">
+        <div class="takeaway-card">
+            <span class="takeaway-predictor pos">Academic &amp; Institutional Quality</span>
+            <p>Minimum GPA (&beta;=+12.04), GMAT selectivity (&beta;=+0.59), AACSB accreditation (&beta;=+8.64) &mdash; higher bars signal prestige and peer quality, drawing more applicants, not fewer.</p>
+        </div>
+        <div class="takeaway-card">
+            <span class="takeaway-predictor pos">Global Exposure</span>
+            <p>International research network (&beta;=+0.75) and student diversity (&beta;=+0.41) create a self-reinforcing ecosystem attracting globally-minded students.</p>
+        </div>
+        <div class="takeaway-card">
+            <span class="takeaway-predictor pos">Career Outcomes</span>
+            <p>Employment outcomes (&beta;=+0.16) appeal directly to applicants' return-on-investment calculations.</p>
+        </div>
+        <div class="takeaway-card">
+            <span class="takeaway-predictor pos">Program Accessibility</span>
+            <p>Distance learning (&beta;=+5.75) expands reach by removing geographic barriers entirely.</p>
+        </div>
+        <div class="takeaway-card">
+            <span class="takeaway-predictor neg">External Environment</span>
+            <p>Global-metropolis proxies like rent (&beta;=+0.28) draw students despite cost; higher pollution (&beta;=&minus;0.19) deters them.</p>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">◆</span> Key Takeaways <span class="panel-sub">plain-English reading of the top 3 significant predictors</span></h2>
+    <div class="takeaway-grid">
+        {% for t in data.key_takeaways %}
+        <div class="takeaway-card">
+            <span class="takeaway-predictor {{ 'pos' if t.coefficient > 0 else 'neg' }}">{{ t.predictor }}</span>
+            <p>{{ t.phrase }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">◆</span> Model Robustness</h2>
+    <div class="robustness-grid">
+        <div class="robustness-item">
+            <span class="robustness-label">Multicollinearity</span>
+            <p>Predictors with VIF &gt; 10 ({{ data.dropped_high_vif|length }} dropped) were removed before fitting, so remaining coefficients aren't distorted by redundant, highly correlated predictors.</p>
+        </div>
+        <div class="robustness-item">
+            <span class="robustness-label">Heteroscedasticity</span>
+            <p>Standard errors use HC3 (heteroscedasticity-consistent) estimation rather than assuming constant error variance — appropriate given enrolment counts vary widely by institution size.</p>
+        </div>
+        <div class="robustness-item">
+            <span class="robustness-label">Condition Number</span>
+            <p class="mono">{{ "%.2e"|format(data.diagnostics.condition_number) }}</p>
+            <p>Still elevated post-VIF-filtering — a known limitation given the categorical dummy variables and correlated QS sub-scores; coefficients remain individually reliable under HC3.</p>
+        </div>
+        <div class="robustness-item">
+            <span class="robustness-label">Durbin-Watson</span>
+            <p class="mono">{{ "%.3f"|format(data.diagnostics.durbin_watson) }}</p>
+            <p>Below 2.0, indicating positive autocorrelation in residuals — plausible given multiple course rows share the same university, violating strict row-independence.</p>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">01</span> Significant Predictors <span class="panel-sub">p &lt; 0.05, ranked by effect size</span></h2>
+    <div class="chart-wrap h-tall">
+        <canvas id="coefChart"></canvas>
+    </div>
+</section>
+
+<section class="panel two-col">
+    <div>
+        <h2 class="panel-title"><span class="eyebrow">02</span> Model Fit</h2>
+        <div class="chart-wrap h-md">
+            <canvas id="fitChart"></canvas>
+        </div>
+    </div>
+    <div>
+        <h2 class="panel-title"><span class="eyebrow">03</span> Residual Spread</h2>
+        <div class="chart-wrap h-md">
+            <canvas id="residChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">04</span> Predictor Detail</h2>
+    <div class="table-toggle">
+        <button class="toggle-btn active" data-target="sig-table">Significant ({{ data.significant_predictors|length }})</button>
+        <button class="toggle-btn" data-target="nonsig-table">Non-significant ({{ data.non_significant_predictors|length }})</button>
+    </div>
+    <table class="data-table" id="sig-table">
+        <thead><tr><th>Predictor</th><th>Coefficient</th><th>Std. Err</th><th>p-value</th><th>95% CI</th></tr></thead>
+        <tbody>
+        {% for p in data.significant_predictors %}
+            <tr>
+                <td>{{ p.predictor }}</td>
+                <td class="mono {{ 'pos' if p.coefficient > 0 else 'neg' }}">{{ "%.4f"|format(p.coefficient) }}</td>
+                <td class="mono muted">{{ "%.3f"|format(p.std_err) }}</td>
+                <td class="mono">{{ "%.2e"|format(p.p_value) }}</td>
+                <td class="mono muted">[{{ "%.3f"|format(p.ci_low) }}, {{ "%.3f"|format(p.ci_high) }}]</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <table class="data-table hidden" id="nonsig-table">
+        <thead><tr><th>Predictor</th><th>Coefficient</th><th>Std. Err</th><th>p-value</th><th>95% CI</th></tr></thead>
+        <tbody>
+        {% for p in data.non_significant_predictors %}
+            <tr>
+                <td>{{ p.predictor }}</td>
+                <td class="mono muted">{{ "%.4f"|format(p.coefficient) }}</td>
+                <td class="mono muted">{{ "%.3f"|format(p.std_err) }}</td>
+                <td class="mono muted">{{ "%.3f"|format(p.p_value) }}</td>
+                <td class="mono muted">[{{ "%.3f"|format(p.ci_low) }}, {{ "%.3f"|format(p.ci_high) }}]</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">05</span> Dependent Variable Shape</h2>
+    <div class="chart-wrap h-md">
+        <canvas id="dvChart"></canvas>
+    </div>
+</section>
+
+<script id="results-data" type="application/json">{{ data | tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endif %}
+{% endblock %}

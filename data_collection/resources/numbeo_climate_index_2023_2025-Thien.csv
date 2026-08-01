@@ -1,0 +1,305 @@
+Country,City,Rank2023,ClimateIndex2023,Rank2024,ClimateIndex2024,Rank2025,ClimateIndex2025
+Albania,Tirana,69,86.4,93,86.4,104,86.4
+Argentina,Buenos Aires,12,98.3,16,98.3,17,98.3
+Armenia,Yerevan,161,63.4,216,63.4,247,63.4
+Australia,Adelaide,34,95.0,42,95.0,46,95.0
+Australia,Brisbane,14,98.1,18,98.1,19,98.1
+Australia,Canberra,95,82.7,126,82.7,139,82.7
+Australia,Gold Coast,,,,,22,97.7
+Australia,Hobart,,,,,76,90.6
+Australia,Melbourne,36,94.3,45,94.3,51,94.3
+Australia,Perth,26,95.7,34,95.7,37,95.7
+Australia,Sydney,20,97.1,25,97.1,27,97.1
+Austria,Graz,,,177,73.9,198,73.9
+Austria,Vienna,102,81.8,134,81.8,147,81.8
+Austria,Villach,,,,,187,75.9
+Azerbaijan,Baku,48,91.4,61,91.4,71,91.4
+Bahrain,Manama,,,214,64.3,245,64.3
+Bangladesh,Dhaka,139,71.3,190,71.3,212,71.3
+Belarus,Minsk,158,64.4,212,64.4,243,64.4
+Belgium,Antwerp,,,101,85.4,113,85.4
+Belgium,Brussels,89,83.8,116,83.8,129,83.8
+Belgium,Gent,,,74,88.7,85,88.7
+Bosnia And Herzegovina,Banja Luka,,,125,82.8,138,82.8
+Bosnia And Herzegovina,Sarajevo,116,78.2,154,78.2,172,78.2
+Brazil,Belo Horizonte,11,98.5,14,98.5,15,98.5
+Brazil,Brasilia,6,99.0,8,99.0,8,99.0
+Brazil,Campinas,,,11,98.9,11,98.9
+Brazil,Curitiba,5,99.6,6,99.6,6,99.6
+Brazil,Florianopolis,,,28,97.0,30,97.0
+Brazil,Porto Alegre,9,98.7,12,98.7,13,98.7
+Brazil,Recife,,,147,79.3,164,79.3
+Brazil,Rio de Janeiro,62,88.2,81,88.2,92,88.2
+Brazil,Sao Paulo,8,99.0,10,99.0,10,99.0
+Bulgaria,Plovdiv,,,129,82.6,142,82.6
+Bulgaria,Sofia,124,76.0,167,76.0,186,76.0
+Bulgaria,Varna,77,85.1,103,85.1,115,85.1
+Canada,Brampton,,,,,263,59.2
+Canada,Calgary,194,33.1,256,33.1,296,33.1
+Canada,Edmonton,195,32.1,257,32.1,297,32.1
+Canada,Halifax,171,59.0,228,59.0,265,59.0
+Canada,Hamilton,,,,,252,61.1
+Canada,Kelowna,,,225,59.7,261,59.7
+Canada,London,,,226,59.3,262,59.3
+Canada,Mississauga,173,58.7,231,58.7,268,58.7
+Canada,Montreal,184,52.4,243,52.4,281,52.4
+Canada,"Nanaimo, BC",,,,,64,92.3
+Canada,Ottawa,190,44.5,250,44.5,289,44.5
+Canada,Quebec City,188,48.0,248,48.0,287,48.0
+Canada,Regina,,,263,14.3,304,14.3
+Canada,Toronto,157,65.3,210,65.3,240,65.3
+Canada,Vancouver,49,91.2,62,91.2,72,91.2
+Canada,Victoria,43,92.5,54,92.5,62,92.5
+Canada,Winnipeg,196,24.7,258,24.7,299,24.7
+Chile,Santiago,52,90.2,67,90.2,78,90.2
+China,Beijing,176,57.6,235,57.6,273,57.6
+China,Guangzhou,,,145,80.3,160,80.3
+China,"Qingdao, Shandong",,,,,215,70.4
+China,Shanghai,92,83.6,119,83.6,132,83.6
+China,Shenzhen,,,135,81.8,148,81.8
+Colombia,Bogota,21,97.1,26,97.1,28,97.1
+Colombia,Medellin,3,99.8,4,99.8,4,99.8
+Costa Rica,San Jose,,,7,99.5,7,99.5
+Croatia,Rijeka,,,,,48,94.9
+Croatia,Split,24,96.3,31,96.3,34,96.3
+Croatia,Zagreb,98,82.2,130,82.2,143,82.2
+Cyprus,Limassol,27,95.7,35,95.7,38,95.7
+Cyprus,Nicosia,,,94,86.0,105,86.0
+Czech Republic,Brno,115,78.2,153,78.2,171,78.2
+Czech Republic,Plzen,,,138,81.4,152,81.4
+Czech Republic,Prague,106,80.7,141,80.7,156,80.7
+Denmark,Copenhagen,90,83.7,117,83.7,130,83.7
+Dominican Republic,Santo Domingo,,,201,67.8,226,67.8
+Ecuador,Cuenca,,,15,98.4,16,98.4
+Ecuador,Quito,7,99.0,9,99.0,9,99.0
+Egypt,Alexandria,,,39,95.5,43,95.5
+Egypt,Cairo,58,88.5,77,88.5,88,88.5
+Estonia,Tallinn,159,64.3,213,64.3,244,64.3
+Finland,Helsinki,163,62.8,218,62.8,249,62.8
+France,Lyon,,,76,88.5,87,88.5
+France,Paris,59,88.4,78,88.4,89,88.4
+France,Toulouse,,,56,91.9,65,91.9
+Georgia,Tbilisi,83,84.2,110,84.2,123,84.2
+Germany,Berlin,93,83.3,121,83.3,134,83.3
+Germany,Cologne,78,84.8,105,84.8,118,84.8
+Germany,Dusseldorf,,,92,86.4,103,86.4
+Germany,Frankfurt,80,84.7,106,84.7,119,84.7
+Germany,Hamburg,94,82.8,124,82.8,137,82.8
+Germany,Munich,123,76.0,166,76.0,184,76.0
+Germany,Nuremberg,,,158,77.5,176,77.5
+Germany,Stuttgart,105,81.1,140,81.1,155,81.1
+Greece,Athens,33,95.2,41,95.2,45,95.2
+Greece,Thessaloniki,60,88.4,79,88.4,90,88.4
+Guatemala,Guatemala City,,,2,99.9,2,99.9
+Hong Kong (China),Hong Kong,91,83.6,118,83.6,131,83.6
+Hungary,Budapest,114,78.4,152,78.4,170,78.4
+Iceland,Reykjavik,146,68.8,198,68.8,223,68.8
+India,Ahmedabad,187,49.3,247,49.3,286,49.3
+India,Bangalore,56,89.4,71,89.4,82,89.4
+India,Chennai,183,53.2,242,53.2,280,53.2
+India,Coimbatore,,,155,78.1,173,78.1
+India,Delhi,172,58.9,230,58.9,267,58.9
+India,Gurgaon,169,59.9,224,59.9,259,59.9
+India,Hyderabad,132,73.5,180,73.5,201,73.5
+India,Jaipur,,,234,57.8,272,57.8
+India,Kolkata,165,60.9,220,60.9,254,60.9
+India,Mangalore,,,,,232,66.7
+India,Mumbai,136,71.5,187,71.5,209,71.5
+India,Noida,,,229,58.9,266,58.9
+India,Pune,130,74.3,175,74.3,197,74.3
+India,Thiruvananthapuram,,,,,242,64.8
+Indonesia,Jakarta,160,63.8,215,63.8,246,63.8
+Iran,Tehran,140,71.0,191,71.0,214,71.0
+Ireland,Cork,53,89.8,68,89.8,79,89.8
+Ireland,Dublin,70,85.9,95,85.9,106,85.9
+Israel,Haifa,,,49,93.6,55,93.6
+Israel,Tel Aviv-Yafo,37,93.9,46,93.9,52,93.9
+Italy,Bologna,,,82,88.1,93,88.1
+Italy,Genoa,,,,,47,95.0
+Italy,Milan,63,88.1,83,88.1,94,88.1
+Italy,Naples,,,33,95.8,36,95.8
+Italy,Rome,39,93.7,48,93.7,54,93.7
+Italy,Trieste,,,,,60,92.6
+Italy,Turin,72,85.7,97,85.7,109,85.7
+Japan,Tokyo,76,85.3,102,85.3,114,85.3
+Jordan,Amman,57,89.0,72,89.0,83,89.0
+Kazakhstan,Almaty,175,58.3,233,58.3,271,58.3
+Kazakhstan,Astana (Nur-Sultan),,,259,21.3,300,21.3
+Kenya,Nairobi,4,99.8,5,99.8,5,99.8
+Kuwait,Kuwait City,198,20.2,261,20.2,302,20.2
+Latvia,Riga,127,74.7,173,74.7,194,74.7
+Lebanon,Beirut,35,94.7,43,94.7,49,94.7
+Lithuania,Kaunas,,,197,68.9,222,68.9
+Lithuania,Vilnius,152,66.6,205,66.6,233,66.6
+Luxembourg,Luxembourg,96,82.6,127,82.6,140,82.6
+Malaysia,Kuala Lumpur,179,56.6,238,56.6,276,56.6
+Mexico,Guadalajara,42,92.8,52,92.8,59,92.8
+Mexico,Mexico City,44,92.4,55,92.4,63,92.4
+Mexico,Monterrey,109,80.4,144,80.4,159,80.4
+Mexico,Queretaro (Santiago de Querétaro),,,44,94.5,50,94.5
+Moldova,Chisinau,,,162,76.9,181,76.9
+Morocco,Casablanca,,,19,98.1,20,98.1
+Namibia,Windhoek,,,,,116,85.0
+Nepal,Kathmandu,,,53,92.6,61,92.6
+Netherlands,Amsterdam,66,87.5,87,87.5,98,87.5
+Netherlands,Eindhoven,75,85.4,100,85.4,112,85.4
+Netherlands,Groningen,,,120,83.5,133,83.5
+Netherlands,Rotterdam,64,87.9,84,87.9,95,87.9
+Netherlands,The Hague (Den Haag),50,90.6,65,90.6,75,90.6
+Netherlands,Utrecht,,,88,87.2,99,87.2
+New Zealand,Auckland,1,99.9,1,99.9,1,99.9
+New Zealand,Christchurch,,,73,88.8,84,88.8
+New Zealand,Wellington,16,97.7,21,97.7,23,97.7
+Nigeria,Lagos,166,60.8,221,60.8,255,60.8
+North Macedonia,Skopje,121,76.3,163,76.3,182,76.3
+Norway,Bergen,,,150,78.8,167,78.8
+Norway,Oslo,168,60.0,223,60.0,258,60.0
+Norway,Stavanger,,,,,161,80.0
+Norway,Trondheim,,,204,66.7,231,66.7
+Oman,Muscat,150,67.2,203,67.2,228,67.2
+Pakistan,Islamabad,120,76.9,161,76.9,180,76.9
+Pakistan,Karachi,138,71.3,189,71.3,211,71.3
+Pakistan,Lahore,149,67.6,202,67.6,227,67.6
+Panama,Panama City,148,67.8,200,67.8,225,67.8
+Peru,Lima,17,97.7,22,97.7,24,97.7
+Philippines,Cebu,,,,,257,60.4
+Philippines,Davao,,,,,269,58.6
+Philippines,Manila,164,61.2,219,61.2,251,61.2
+Poland,Gdansk,126,75.5,170,75.5,190,75.5
+Poland,Krakow (Cracow),131,73.9,178,73.9,199,73.9
+Poland,Lodz,,,160,77.0,179,77.0
+Poland,Poznan,119,77.4,159,77.4,178,77.4
+Poland,Warsaw,128,74.6,174,74.6,195,74.6
+Poland,Wroclaw,113,78.4,151,78.4,169,78.4
+Portugal,Lisbon,10,98.6,13,98.6,14,98.6
+Portugal,Porto,23,96.6,30,96.6,32,96.6
+Puerto Rico,San Juan,,,,,213,71.2
+Qatar,Doha,193,36.0,255,36.0,295,36.0
+Romania,Bucharest,125,75.6,169,75.6,189,75.6
+Romania,Cluj-Napoca,129,74.3,176,74.3,196,74.3
+Romania,Iasi,,,183,73.0,205,73.0
+Romania,Timisoara,100,82.0,132,82.0,145,82.0
+Russia,Kaliningrad,,,179,73.7,200,73.7
+Russia,Kazan,,,254,39.6,294,39.6
+Russia,Krasnodar,,,,,168,78.7
+Russia,Moscow,181,55.8,240,55.8,278,55.8
+Russia,Nizhny Novgorod,189,45.5,249,45.5,288,45.5
+Russia,Novosibirsk,199,16.1,262,16.1,303,16.1
+Russia,Saint Petersburg,167,60.6,222,60.6,256,60.6
+Russia,Yekaterinburg,197,21.3,260,21.3,301,21.3
+Saudi Arabia,Ad Dammam,,,,,298,27.3
+Saudi Arabia,Jeddah (Jiddah),154,66.2,207,66.2,236,66.2
+Saudi Arabia,Riyadh,191,44.4,251,44.4,290,44.4
+Serbia,Belgrade,84,84.1,111,84.1,124,84.1
+Serbia,Novi Sad,87,84.0,114,84.0,127,84.0
+Singapore,Singapore,177,57.5,236,57.5,274,57.5
+Slovakia,Bratislava,107,80.7,142,80.7,157,80.7
+Slovenia,Ljubljana,122,76.1,164,76.1,183,76.1
+South Africa,Cape Town,13,98.2,17,98.2,18,98.2
+South Africa,Durban,29,95.6,37,95.6,40,95.6
+South Africa,Johannesburg,47,91.4,60,91.4,70,91.4
+South Africa,Port Elizabeth,,,,,12,98.8
+South Africa,Pretoria,25,95.8,32,95.8,35,95.8
+South Korea,Seoul,147,68.4,199,68.4,224,68.4
+Spain,Barcelona,28,95.7,36,95.7,39,95.7
+Spain,Madrid,73,85.5,98,85.5,110,85.5
+Spain,Malaga,,,27,97.0,29,97.0
+Spain,Valencia,38,93.8,47,93.8,53,93.8
+Sri Lanka,Colombo,170,59.1,227,59.1,264,59.1
+Sweden,Gothenburg,118,77.5,157,77.5,177,77.5
+Sweden,Stockholm,143,69.7,194,69.7,219,69.7
+Switzerland,Basel,,,123,82.8,136,82.8
+Switzerland,Bern,,,165,76.0,185,76.0
+Switzerland,Geneva,97,82.6,128,82.6,141,82.6
+Switzerland,Lausanne,,,181,73.3,202,73.3
+Switzerland,Zurich,104,81.5,137,81.5,151,81.5
+Taiwan,Taipei,82,84.4,109,84.4,122,84.4
+Thailand,Bangkok,174,58.4,232,58.4,270,58.4
+Thailand,Chiang Mai,,,168,75.9,188,75.9
+Thailand,Pattaya,,,171,75.0,192,75.0
+Tunisia,Tunis,,,,,57,93.2
+Turkey,Ankara,46,91.5,59,91.5,68,91.5
+Turkey,Antalya,,,58,91.5,67,91.5
+Turkey,Bursa,40,93.4,50,93.4,56,93.4
+Turkey,Istanbul,41,93.0,51,93.0,58,93.0
+Turkey,Izmir,22,96.9,29,96.9,31,96.9
+Ukraine,Dnipro,145,69.5,196,69.5,221,69.5
+Ukraine,Kharkiv,156,65.4,209,65.4,239,65.4
+Ukraine,Kiev (Kyiv),141,70.0,192,70.0,216,70.0
+Ukraine,Lviv,144,69.6,195,69.6,220,69.6
+Ukraine,Odessa (Odesa),111,79.0,148,79.0,165,79.0
+United Arab Emirates,Abu Dhabi,192,43.9,252,43.9,291,43.9
+United Arab Emirates,Dubai,185,50.3,245,50.3,284,50.3
+United Arab Emirates,Sharjah,,,253,43.3,292,43.3
+United Kingdom,Belfast,,,64,90.8,74,90.8
+United Kingdom,Birmingham,65,87.7,86,87.7,97,87.7
+United Kingdom,Bristol,,,75,88.5,86,88.5
+United Kingdom,Cambridge,,,,,69,91.4
+United Kingdom,Edinburgh,85,84.0,112,84.0,125,84.0
+United Kingdom,Glasgow,79,84.8,104,84.8,117,84.8
+United Kingdom,Leeds,,,108,84.6,121,84.6
+United Kingdom,Liverpool,,,63,90.9,73,90.9
+United Kingdom,London,61,88.3,80,88.3,91,88.3
+United Kingdom,Manchester,68,86.9,90,86.9,101,86.9
+United Kingdom,Newcastle upon Tyne,,,,,107,85.7
+United States,"Albuquerque, NM",151,67.1,,,230,67.1
+United States,"Anchorage, AK",,,,,293,41.6
+United States,"Atlanta, GA",54,89.7,69,89.7,80,89.7
+United States,"Austin, TX",99,82.1,131,82.1,144,82.1
+United States,"Baltimore, MD",,,139,81.2,154,81.2
+United States,"Boise, ID",,,211,65.1,241,65.1
+United States,"Boston, MA",135,71.7,186,71.7,208,71.7
+United States,"Buffalo, NY",,,,,235,66.4
+United States,"Charlotte, NC",86,84.0,113,84.0,126,84.0
+United States,"Chicago, IL",155,66.1,208,66.1,237,66.1
+United States,"Cincinnati, OH",,,182,73.2,203,73.2
+United States,"Cleveland, OH",,,,,204,73.1
+United States,"Colorado Springs, CO",,,,,283,51.4
+United States,"Columbus, OH",137,71.3,188,71.3,210,71.3
+United States,"Dallas, TX",101,81.9,133,81.9,146,81.9
+United States,"Denver, CO",180,56.3,239,56.3,277,56.3
+United States,"Detroit, MI",,,,,238,66.0
+United States,"Fort Worth, TX",,,,,149,81.6
+United States,"Honolulu, HI",32,95.3,40,95.3,44,95.3
+United States,"Houston, TX",74,85.5,99,85.5,111,85.5
+United States,"Indianapolis, IN",142,69.9,,,217,69.9
+United States,"Jacksonville, FL",,,85,87.8,96,87.8
+United States,"Kansas City, MO",,,,,191,75.1
+United States,"Las Vegas, NV",178,57.4,237,57.4,275,57.4
+United States,"Los Angeles, CA",31,95.5,38,95.5,42,95.5
+United States,"Madison, WI",,,244,51.6,282,51.6
+United States,"Miami, FL",71,85.7,96,85.7,108,85.7
+United States,"Milwaukee, WI",,,,,253,61.0
+United States,"Minneapolis, MN",186,49.5,246,49.5,285,49.5
+United States,"Nashville, TN",,,122,83.0,135,83.0
+United States,"New Orleans, LA",,,91,86.5,102,86.5
+United States,"New York, NY",110,79.7,146,79.7,162,79.7
+United States,"Oakland, CA",,,,,33,96.4
+United States,"Oklahoma City, OK",,,,,175,77.6
+United States,"Omaha, NE",,,,,260,59.8
+United States,"Orlando, FL",67,87.2,89,87.2,100,87.2
+United States,"Philadelphia, PA",117,78.0,156,78.0,174,78.0
+United States,"Phoenix, AZ",182,53.8,241,53.8,279,53.8
+United States,"Pittsburgh, PA",134,72.1,185,72.1,207,72.1
+United States,"Portland, OR",55,89.6,70,89.6,81,89.6
+United States,"Raleigh, NC",88,83.9,115,83.9,128,83.9
+United States,"Reno, NV",,,,,250,62.3
+United States,"Richmond, VA",,,,,153,81.3
+United States,"Sacramento, CA",51,90.6,66,90.6,77,90.6
+United States,"Saint Louis, MO",,,172,74.8,193,74.8
+United States,"Salt Lake City, UT",153,66.5,206,66.5,234,66.5
+United States,"San Antonio, TX",108,80.6,143,80.6,158,80.6
+United States,"San Diego, CA",19,97.1,24,97.1,26,97.1
+United States,"San Francisco, CA",18,97.3,23,97.3,25,97.3
+United States,"San Jose, CA",30,95.5,,,41,95.5
+United States,"Seattle, WA",45,91.7,57,91.7,66,91.7
+United States,"Spokane, WA",,,,,229,67.1
+United States,"Tampa, FL",81,84.7,107,84.7,120,84.7
+United States,"Tucson, AZ",133,72.7,184,72.7,206,72.7
+United States,"Tulsa, OK",,,,,163,79.3
+United States,"Washington, DC",103,81.6,136,81.6,150,81.6
+Uruguay,Montevideo,15,98.0,20,98.0,21,98.0
+Uzbekistan,Tashkent,,,193,69.8,218,69.8
+Venezuela,Caracas,2,99.9,3,99.9,3,99.9
+Vietnam,Hanoi,112,79.0,149,79.0,166,79.0
+Vietnam,Ho Chi Minh City,162,63.4,217,63.4,248,63.4

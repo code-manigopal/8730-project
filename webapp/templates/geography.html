@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Geography — PG International Enrolment{% endblock %}
+
+{% block content %}
+
+{% if data is none or not data.city_summary %}
+<div class="empty-state">
+    <span class="empty-mark">—</span>
+    <h2>No geographic data yet</h2>
+    <p>Rerun <code>05_merge_and_regress.py</code> to geocode cities and compute city-level averages.</p>
+</div>
+{% else %}
+
+<section class="page-header">
+    <h1>Where Enrolment Concentrates</h1>
+    <p class="page-header-sub">City-level average actual vs. predicted PG international enrolment &middot; {{ data.city_summary|length }} geocoded cities</p>
+</section>
+
+<section class="panel">
+    <div class="geo-legend">
+        <span><span class="dot dot-over"></span> Over-predicted (model expects more than the city delivers)</span>
+        <span><span class="dot dot-under"></span> Under-predicted (city delivers more than the model expects)</span>
+        <span class="geo-legend-note">Bubble size = number of universities in that city</span>
+    </div>
+    <div class="chart-wrap h-tall">
+        <canvas id="geoChart"></canvas>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">01</span> City Detail <span class="panel-sub">sorted by average actual enrolment</span></h2>
+    <table class="data-table">
+        <thead><tr><th>City</th><th>Country</th><th>Universities</th><th>Avg. Actual</th><th>Avg. Predicted</th><th>Residual</th></tr></thead>
+        <tbody>
+        {% for c in data.city_summary | sort(attribute='avg_actual', reverse=True) %}
+            <tr>
+                <td>{{ c.city }}</td>
+                <td class="muted">{{ c.country }}</td>
+                <td class="mono muted">{{ c.n_universities }}</td>
+                <td class="mono">{{ "%.0f"|format(c.avg_actual) }}</td>
+                <td class="mono muted">{{ "%.0f"|format(c.avg_predicted) }}</td>
+                <td class="mono {{ 'pos' if c.residual > 0 else 'neg' }}">{{ "%.0f"|format(c.residual) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<script id="geo-data" type="application/json">{{ data.city_summary | tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/static/js/geography.js"></script>
+{% endif %}
+{% endblock %}

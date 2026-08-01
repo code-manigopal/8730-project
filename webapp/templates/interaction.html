@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Interaction Analysis — PG International Enrolment{% endblock %}
+
+{% block content %}
+
+{% if data is none or data.interaction_analysis is none %}
+<div class="empty-state">
+    <span class="empty-mark">—</span>
+    <h2>No interaction results yet</h2>
+    <p>Rerun <code>05_merge_and_regress.py</code> to compute the AACSB × Tuition interaction term.</p>
+</div>
+{% else %}
+
+<section class="page-header">
+    <h1>Interaction Analysis</h1>
+    <p class="page-header-sub">Does AACSB accreditation let a university charge more without losing international students?</p>
+</section>
+
+<section class="panel">
+    <div class="interaction-summary">
+        <div class="support-item">
+            <span class="support-value mono {{ 'pos' if data.interaction_analysis.coefficient > 0 else 'neg' }}">{{ "%.6f"|format(data.interaction_analysis.coefficient) }}</span>
+            <span class="support-label">Interaction coefficient</span>
+        </div>
+        <div class="support-item">
+            <span class="support-value mono">{{ "%.4f"|format(data.interaction_analysis.p_value) }}</span>
+            <span class="support-label">p-value</span>
+        </div>
+        <div class="support-item">
+            <span class="support-value {{ 'pos' if data.interaction_analysis.significant else 'muted' }}">{{ "Significant" if data.interaction_analysis.significant else "Not significant" }}</span>
+            <span class="support-label">at p &lt; 0.05</span>
+        </div>
+    </div>
+    <p class="interaction-note">
+        {% if data.interaction_analysis.significant %}
+            The interaction term is statistically significant: the relationship between tuition and enrolment
+            genuinely differs between AACSB-accredited and non-accredited institutions — see the diverging lines below.
+        {% else %}
+            The interaction term is not statistically significant at conventional thresholds. AACSB accreditation
+            and tuition fee each affect enrolment independently (see Dashboard), but the data don't support a
+            distinct "accreditation changes the price sensitivity" effect &mdash; the two lines below run
+            roughly parallel rather than diverging.
+        {% endif %}
+    </p>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">01</span> Predicted Enrolment vs. Tuition Fee</h2>
+    <div class="chart-wrap h-md">
+        <canvas id="interactionChart"></canvas>
+    </div>
+</section>
+
+<script id="interaction-data" type="application/json">{{ data.interaction_analysis | tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/static/js/interaction.js"></script>
+{% endif %}
+{% endblock %}

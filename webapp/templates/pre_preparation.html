@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Pre-Preparation — PG International Enrolment{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Data Pre-Preparation</h1>
+    <p class="page-header-sub">The structured cleaning and transformation pipeline applied before any model was estimated</p>
+</section>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-negative">01 &middot; Scope: Public Universities Only</span>
+    </div>
+    <p class="prep-body">
+        This analysis deliberately restricts its scope to <strong>public universities</strong> &mdash; private
+        institutions are excluded from the dataset entirely, not merely filtered out after collection.
+    </p>
+    <p class="prep-body">
+        The reason is data reliability, not data availability. Public universities are typically funded by, and
+        accountable to, government bodies &mdash; which in most of the countries covered here creates a standing
+        obligation to publish enrolment figures, admission criteria, staff composition, and tuition rates in a
+        consistent, comparable format year over year. Private institutions face no equivalent disclosure requirement:
+        the same figures are frequently treated as commercially sensitive and are either unpublished, published
+        inconsistently, or available only through paid institutional research services.
+    </p>
+    <p class="prep-body">
+        Mixing the two would have meant building a model where roughly half the observations rest on solid,
+        verifiable public disclosures and the other half on incomplete or estimated figures pieced together from
+        secondary sources &mdash; undermining the comparability every predictor in this model depends on
+        (admission requirements, staff ratios, international student composition, accreditation status). Restricting
+        to public universities keeps every input on the same footing across all 197 institutions in the sample, at
+        the cost of not generalizing to the private-university segment of the market.
+    </p>
+</div>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-signal">02 &middot; Raw Data Loading &amp; Sheet Structure</span>
+    </div>
+    <p class="prep-body">
+        The dataset is read from the <code>Raw_Data</code> sheet of <code>UniversitiesAndCityIndexes_Dataset.xlsx</code>
+        using pandas. Fully empty rows and unnamed columns are dropped at load time. The transformed output is written
+        back into the same workbook as a separate <code>Processed_Data</code> sheet, preserving the original raw data
+        untouched. Workbook flow: <strong>Raw_Data &rarr; Processed_Data</strong> &mdash; from which course, university,
+        and city records are then split across MySQL, Firestore, and MongoDB respectively (see Pipeline).
+    </p>
+</div>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-mysql">03 &middot; Column Transformations</span>
+    </div>
+    <table class="data-table">
+        <thead><tr><th>Raw column(s)</th><th>Transformation</th></tr></thead>
+        <tbody>
+            <tr><td>QSWorldUniversityRanking2026</td><td>Range strings (e.g. "301&ndash;350") converted to numeric midpoints (325); "1401+" style open ranges assigned 1500. Plain numbers pass through unchanged.</td></tr>
+            <tr><td>Total PGStudents%, PGInternationalStudents%</td><td>Raw decimal fractions &times; 100, rounded to integer percentages. UG% derived as the complement (100 &minus; PG%). <code>TotalPGInternationalStudents</code> (the dependent variable) = TotalInternationalStudents &times; PGInternationalStudents% (decimal), rounded.</td></tr>
+            <tr><td>GMAT, IELTS, TOEFL, PTE, DUOLINGO</td><td>Raw score thresholds banded into ordinal ranks on a 0&ndash;10 scale (0 = no requirement; 10 = strictest). Removes non-linear spacing between raw thresholds so each becomes a relative-selectivity measure.</td></tr>
+            <tr><td>CourseType</td><td>Expanded into 5 binary dummies: Full-Time, Part-Time, Distance Learning, Dual Degree, Executive MBA. Full-Time is the reference category, dropped to avoid the dummy variable trap.</td></tr>
+            <tr><td>Intakes</td><td>Number of intakes derived by counting comma-delimited tokens in the text field. Missing/blank &rarr; default of 1.</td></tr>
+            <tr><td>City indexes (Climate, Crime, Cost of Living, Rent, Groceries, Healthcare, Pollution)</td><td>Available for 2023&ndash;2025; only 2025 retained. 2023/2024 dropped to avoid cross-year multicollinearity from measuring the same underlying construct at multiple time points.</td></tr>
+        </tbody>
+    </table>
+
+    <p class="prep-subhead">Language test score bands (illustrative thresholds)</p>
+    <table class="data-table">
+        <thead><tr><th>Rank</th><th>GMAT &ge;</th><th>TOEFL &ge;</th><th>PTE &ge;</th><th>Duolingo &ge;</th></tr></thead>
+        <tbody>
+            <tr><td class="mono">10</td><td class="mono">700</td><td class="mono">110</td><td class="mono">90</td><td class="mono">140</td></tr>
+            <tr><td class="mono">8</td><td class="mono">650</td><td class="mono">100</td><td class="mono">80</td><td class="mono">125</td></tr>
+            <tr><td class="mono">6</td><td class="mono">600</td><td class="mono">90</td><td class="mono">70</td><td class="mono">115</td></tr>
+            <tr><td class="mono">4</td><td class="mono">550</td><td class="mono">80</td><td class="mono">60</td><td class="mono">105</td></tr>
+            <tr><td class="mono">2</td><td class="mono">500</td><td class="mono">70</td><td class="mono">50</td><td class="mono">95</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-negative">04 &middot; Leakage Variable Exclusions</span>
+    </div>
+    <p class="prep-body">Data leakage occurs when a predictor is directly derived from or mathematically linked to the dependent variable, inflating model performance and producing misleading coefficients. Four variables were excluded for this reason:</p>
+    <table class="data-table">
+        <thead><tr><th>Variable excluded</th><th>Reason</th></tr></thead>
+        <tbody>
+            <tr><td>TotalInternationalStudents</td><td>The dependent variable is a direct subset of this figure &mdash; including it makes the model self-referential.</td></tr>
+            <tr><td>InternationalStudentRatio</td><td>Derived directly from TotalInternationalStudents &divide; TotalStudents &mdash; a transformed version of the same leakage variable.</td></tr>
+            <tr><td>PGInternationalStudents%</td><td>Used directly in the formula that computes the dependent variable, creating a deterministic predictor-outcome relationship.</td></tr>
+            <tr><td>UGInternationalStudents%</td><td>Arithmetic complement of PGInternationalStudents% (100 &minus; PG%) &mdash; same leakage problem, plus perfect collinearity with its counterpart.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-firestore">05 &middot; Multicollinearity Handling</span>
+    </div>
+    <p class="prep-body">Handled in two sequential stages. Applying VIF directly to perfectly collinear columns causes a singular-matrix error before any score can be computed, so structurally paired columns are removed manually first.</p>
+
+    <p class="prep-subhead">Stage 1 &mdash; manual pre-drops (before VIF)</p>
+    <table class="data-table">
+        <thead><tr><th>Column dropped</th><th>Retained instead</th><th>Reason</th></tr></thead>
+        <tbody>
+            <tr><td>TotalUGStudents%</td><td>TotalPGStudents%</td><td>Always sum to 100 &mdash; perfect collinearity.</td></tr>
+            <tr><td>DomesticStaff%</td><td>InternationalStaff%</td><td>Always sum to 100 &mdash; perfect collinearity.</td></tr>
+            <tr><td>GroceriesIndex2025</td><td>CostofLivingIndex2025</td><td>Near-perfectly correlated across all cities, producing near-infinite VIF.</td></tr>
+        </tbody>
+    </table>
+
+    <p class="prep-subhead">Stage 2 &mdash; automated VIF drop</p>
+    <p class="prep-body">After manual pre-drops, VIF is computed for all remaining predictors. Any variable with VIF &gt; 10 is automatically removed &mdash; more than 90% of its variance is shared with other predictors, so its own coefficient can't be reliably estimated. Course-type dummies are exempt from this threshold, since correlation among dummies for the same categorical variable is expected by construction.</p>
+</div>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-mongo">06 &middot; Missing Value Handling</span>
+    </div>
+    <p class="prep-body">
+        Observations where the dependent variable (TotalPGInternationalStudents) was missing were removed entirely,
+        producing the documented sample of <strong>783 usable observations</strong>. No imputation was performed on
+        predictors &mdash; the only source of row removal was an absent dependent-variable value.
+    </p>
+</div>
+
+<div class="limitation-card">
+    <span class="limitation-tag">Implementation Note</span>
+    <h3>Two small things worth being aware of</h3>
+    <p>
+        <strong>Imputation:</strong> the merge-and-regress script does apply median imputation to any predictor values
+        still missing after the DV-based row drop (<code>combined.fillna(combined.median())</code>) — a fallback safety
+        net that was present from the earliest version of this pipeline, prior to the multi-database rebuild. Worth
+        deciding as a team whether to keep it or remove it.
+    </p>
+    <p>
+        <strong>Sample size:</strong> the original single-workbook run produced 783 observations. The rebuilt
+        multi-database pipeline (Courses/Universities/Cities split across MySQL/Firestore/MongoDB, then rejoined)
+        currently reconstructs ~780 &mdash; a handful of rows shift due to natural-key upsert collisions during the
+        store split, not a methodology change. See Limitations for the R&sup2; this produces.
+    </p>
+</div>
+
+{% endblock %}

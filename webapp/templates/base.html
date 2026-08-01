@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}PG International Enrolment — Analytics{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<nav class="topnav">
+    <div class="topnav-brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-text">8730-project<span class="brand-sub">Explanatory Model Data Analytics</span></span>
+    </div>
+</nav>
+
+<nav class="stepper">
+    {% set steps = [
+        ('team', '/team', '01', 'Team'),
+        ('sources', '/data-sources', '02', 'Data Sources'),
+        ('prep', '/pre-preparation', '03', 'Pre-Preparation'),
+        ('pipeline', '/architecture', '04', 'Pipeline'),
+        ('dashboard', '/', '05', 'Dashboard'),
+        ('build', '/build-model', '06', 'Build Your Model'),
+        ('interaction', '/interaction', '07', 'Interaction'),
+        ('geography', '/geography', '08', 'Geography'),
+        ('limitations', '/limitations', '09', 'Limitations'),
+    ] %}
+    {% for key, href, num, label in steps %}
+    <a href="{{ href }}" class="step-link {% if request.path == href %}active{% endif %}">
+        <span class="step-link-num">{{ num }}</span>
+        <span class="step-link-label">{{ label }}</span>
+    </a>
+    {% if not loop.last %}<span class="step-connector"></span>{% endif %}
+    {% endfor %}
+</nav>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <span>Course-level OLS model &middot; sqrt(TotalPGInternationalStudents) &middot; HC3 robust SEs</span>
+</footer>
+</body>
+</html>

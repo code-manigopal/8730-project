@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Pipeline — PG International Enrolment{% endblock %}
+
+{% block content %}
+<section class="arch-intro">
+    <h1>Pipeline Architecture</h1>
+    <p>One dataset, split across three purpose-fit databases, rejoined for modeling. Each store was chosen for the shape of the data it holds — not for uniformity.</p>
+</section>
+
+<section class="arch-flow">
+    <svg viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" class="flow-svg">
+        <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="var(--border-bright)"/>
+            </marker>
+        </defs>
+
+        <!-- Stage 0: Raw source -->
+        <g class="node node-source">
+            <rect x="20" y="190" width="150" height="80" rx="6"/>
+            <text x="95" y="224" class="node-title">Raw_Data</text>
+            <text x="95" y="244" class="node-sub">1,031 course rows</text>
+            <text x="95" y="260" class="node-sub">58 columns</text>
+        </g>
+
+        <!-- connector to processed -->
+        <path d="M170,230 H230" class="flow-line flow-anim" marker-end="url(#arrow)"/>
+
+        <!-- Stage 1: Processed -->
+        <g class="node node-process">
+            <rect x="230" y="190" width="150" height="80" rx="6"/>
+            <text x="305" y="224" class="node-title">Processed_Data</text>
+            <text x="305" y="244" class="node-sub">dummies, buckets,</text>
+            <text x="305" y="260" class="node-sub">derived counts</text>
+        </g>
+
+        <!-- fan-out to 3 stores -->
+        <path d="M380,230 H430 V90 H480" class="flow-line flow-anim" marker-end="url(#arrow)"/>
+        <path d="M380,230 H480" class="flow-line flow-anim" marker-end="url(#arrow)"/>
+        <path d="M380,230 H430 V370 H480" class="flow-line flow-anim" marker-end="url(#arrow)"/>
+
+        <!-- Stage 2a: MySQL -->
+        <g class="node node-store store-mysql">
+            <rect x="480" y="50" width="170" height="80" rx="6"/>
+            <text x="565" y="84" class="node-title">MySQL</text>
+            <text x="565" y="104" class="node-sub">Courses table</text>
+            <text x="565" y="120" class="node-sub">1,031 rows</text>
+        </g>
+
+        <!-- Stage 2b: Firestore -->
+        <g class="node node-store store-firestore">
+            <rect x="480" y="190" width="170" height="80" rx="6"/>
+            <text x="565" y="224" class="node-title">Firestore</text>
+            <text x="565" y="244" class="node-sub">Universities coll.</text>
+            <text x="565" y="260" class="node-sub">{{ data.pipeline.n_universities if data else 197 }} docs</text>
+        </g>
+
+        <!-- Stage 2c: MongoDB -->
+        <g class="node node-store store-mongo">
+            <rect x="480" y="330" width="170" height="80" rx="6"/>
+            <text x="565" y="364" class="node-title">MongoDB Atlas</text>
+            <text x="565" y="384" class="node-sub">Cities collection</text>
+            <text x="565" y="400" class="node-sub">{{ data.pipeline.n_cities if data else 148 }} docs</text>
+        </g>
+
+        <!-- fan-in to merge -->
+        <path d="M650,90 H700 V230 H750" class="flow-line flow-anim" marker-end="url(#arrow)"/>
+        <path d="M650,230 H750" class="flow-line flow-anim" marker-end="url(#arrow)"/>
+        <path d="M650,370 H700 V230 H750" class="flow-line flow-anim" marker-end="url(#arrow)"/>
+
+        <!-- Stage 3: Merge -->
+        <g class="node node-merge">
+            <rect x="750" y="190" width="150" height="80" rx="6"/>
+            <text x="825" y="224" class="node-title">Merge</text>
+            <text x="825" y="244" class="node-sub">join on Univ/City ID</text>
+            <text x="825" y="260" class="node-sub">rebuild dummies</text>
+        </g>
+
+        <!-- to model -->
+        <path d="M900,230 H960" class="flow-line flow-anim" marker-end="url(#arrow)"/>
+
+        <!-- Stage 4: Model -->
+        <g class="node node-model">
+            <rect x="960" y="190" width="220" height="80" rx="6"/>
+            <text x="1070" y="220" class="node-title">OLS Regression</text>
+            <text x="1070" y="240" class="node-sub">VIF filter &middot; HC3 SEs</text>
+            <text x="1070" y="256" class="node-sub">sqrt(y) &middot; this dashboard</text>
+        </g>
+    </svg>
+</section>
+
+<section class="arch-legend">
+    <div class="legend-item"><span class="dot dot-mysql"></span> Relational — course records reference universities &amp; cities by ID</div>
+    <div class="legend-item"><span class="dot dot-firestore"></span> Document store — one profile per university, admission &amp; QS attributes</div>
+    <div class="legend-item"><span class="dot dot-mongo"></span> Document store — one profile per city, 3 years of livability indexes</div>
+</section>
+
+<section class="arch-steps">
+    <div class="step">
+        <span class="step-num">01</span>
+        <div><h3>Raw_Data &rarr; Processed_Data</h3><p>Course-type one-hot flags, QS rank ranges collapsed to midpoints, admission test scores bucketed to 1&ndash;10 ranks, PG/UG international counts derived from percentages.</p></div>
+    </div>
+    <div class="step">
+        <span class="step-num">02</span>
+        <div><h3>Split &amp; load</h3><p>Deduplicated by natural key &mdash; one row per course into MySQL, one per university into Firestore, one per city into MongoDB &mdash; using a shared slug-based ID scheme so all three stores agree independently, regardless of load order.</p></div>
+    </div>
+    <div class="step">
+        <span class="step-num">03</span>
+        <div><h3>Fetch &amp; merge</h3><p>Courses joined to Universities on UniversityID, then to Cities on CityID. Course-type dummies and 2025-only city indexes are regenerated to exactly reproduce Processed_Data's shape.</p></div>
+    </div>
+    <div class="step">
+        <span class="step-num">04</span>
+        <div><h3>Model &amp; publish</h3><p>Same OLS logic throughout: sqrt-transform the DV, drop leakage columns, filter VIF &gt; 10, fit with HC3 robust errors &mdash; then export straight to this dashboard.</p></div>
+    </div>
+</section>
+
+{% endblock %}

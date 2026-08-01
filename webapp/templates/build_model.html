@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Build Your Model — PG International Enrolment{% endblock %}
+
+{% block content %}
+
+{% if metadata is none %}
+<div class="empty-state">
+    <span class="empty-mark">—</span>
+    <h2>No snapshot yet</h2>
+    <p>Run <code>06_export_model_snapshot.py</code> to generate <code>model_snapshot.json</code> from Processed_Data.</p>
+</div>
+{% else %}
+
+<section class="page-header">
+    <h1>Build Your Own Model</h1>
+    <p class="page-header-sub">Pick predictors, add an interaction, and fit a live regression against the same {{ metadata.n_observations }} observations behind the published model</p>
+</section>
+
+<section class="panel">
+    <div class="builder-layout">
+        <div class="builder-controls">
+            {% for category, cols in grouped_columns %}
+            <div class="predictor-group">
+                <h3 class="predictor-group-title">{{ category }}</h3>
+                <div class="predictor-list">
+                    {% for col in cols %}
+                    <label class="predictor-item {% if col.disabled %}disabled{% endif %}"
+                           {% if col.disabled %}title="{{ col.disabled_reason }}"{% endif %}>
+                        <input type="checkbox" class="predictor-checkbox" value="{{ col.name }}"
+                               {% if col.disabled %}disabled{% endif %}>
+                        <span class="predictor-name">{{ col.name }}</span>
+                        <span class="predictor-desc">{{ col.description }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="builder-sidebar">
+            <div class="interaction-picker">
+                <h3 class="predictor-group-title">Interaction (optional)</h3>
+                <p class="prep-body" style="margin-bottom:12px;">Test whether one predictor changes the effect of another.</p>
+                <select id="interactionA" class="builder-select">
+                    <option value="">— Predictor A —</option>
+                    {% for col in metadata.columns %}{% if not col.disabled %}<option value="{{ col.name }}">{{ col.name }}</option>{% endif %}{% endfor %}
+                </select>
+                <span class="interaction-x">×</span>
+                <select id="interactionB" class="builder-select">
+                    <option value="">— Predictor B —</option>
+                    {% for col in metadata.columns %}{% if not col.disabled %}<option value="{{ col.name }}">{{ col.name }}</option>{% endif %}{% endfor %}
+                </select>
+            </div>
+
+            <button id="runModelBtn" class="btn btn-primary" style="width:100%; margin-top:20px;">Run Model</button>
+            <p id="selectionCount" class="prep-body" style="margin-top:10px; font-family: var(--font-mono); font-size:12px;">0 predictors selected</p>
+        </div>
+    </div>
+</section>
+
+<section id="resultsSection" class="panel" style="display:none;">
+    <h2 class="panel-title"><span class="eyebrow">◆</span> Research Question</h2>
+    <div class="thesis-card">
+        <p id="thesisQuestion" class="thesis-question"></p>
+        <p id="thesisHypothesis" class="thesis-hypothesis"></p>
+    </div>
+</section>
+
+<section id="dropNotice" class="panel" style="display:none;">
+    <div class="limitation-card" style="border-left-color: var(--accent-negative);">
+        <span class="limitation-tag" style="color: var(--accent-negative);">Auto-Removed for Collinearity</span>
+        <p id="dropNoticeText" style="margin:0;"></p>
+    </div>
+</section>
+
+<section id="diagnosticsSection" class="panel two-col" style="display:none;">
+    <div>
+        <h2 class="panel-title"><span class="eyebrow">◆</span> This Model</h2>
+        <div class="robustness-grid">
+            <div class="robustness-item"><span class="robustness-label">R&sup2;</span><p class="mono" id="resultR2"></p></div>
+            <div class="robustness-item"><span class="robustness-label">Adj. R&sup2;</span><p class="mono" id="resultAdjR2"></p></div>
+            <div class="robustness-item"><span class="robustness-label">AIC</span><p class="mono" id="resultAIC"></p></div>
+            <div class="robustness-item"><span class="robustness-label">Predictors Used</span><p class="mono" id="resultN"></p></div>
+        </div>
+    </div>
+    <div>
+        <h2 class="panel-title"><span class="eyebrow">◆</span> vs. Published Model</h2>
+        <div class="robustness-grid">
+            <div class="robustness-item"><span class="robustness-label">R&sup2; Published</span><p class="mono" id="resultPubR2"></p></div>
+            <div class="robustness-item"><span class="robustness-label">&Delta; R&sup2;</span><p class="mono" id="resultDeltaR2"></p></div>
+            <div class="robustness-item"><span class="robustness-label">&Delta; AIC</span><p class="mono" id="resultDeltaAIC"></p></div>
+        </div>
+    </div>
+</section>
+
+<section id="coefSection" class="panel" style="display:none;">
+    <h2 class="panel-title"><span class="eyebrow">◆</span> Coefficients</h2>
+    <div class="chart-wrap h-tall">
+        <canvas id="customCoefChart"></canvas>
+    </div>
+</section>
+
+<script id="builder-metadata" type="application/json">{{ metadata.columns | tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/static/js/build_model.js"></script>
+{% endif %}
+{% endblock %}

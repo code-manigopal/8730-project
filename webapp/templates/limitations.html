@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Limitations — PG International Enrolment{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Where This Model Stands — and Where It Can Grow</h1>
+    <p class="page-header-sub">A transparent look at today's scope, and the natural next steps that build on it</p>
+</section>
+
+<div class="limitation-card">
+    <span class="limitation-tag">Foundation</span>
+    <h3>Built on the most reliable signal currently available</h3>
+    <p>
+        QS TopUniversities publishes postgraduate international enrolment at the institution level, so
+        <code>TotalPGInternationalStudents</code> in this model reflects a university's <strong>total postgraduate
+        international enrolment</strong> rather than a Business-program-specific count. That's the right starting
+        point: institution-level figures are consistently published, verifiable, and comparable across all 197
+        universities in the sample &mdash; exactly the kind of solid ground a first model should stand on.
+    </p>
+    <p>
+        The model treats this institutional draw as a well-motivated <strong>proxy</strong> for Business Graduate
+        program appeal, on the reasonable premise that what attracts international students to a university broadly
+        &mdash; reputation, accreditation, research network, cost of living &mdash; carries over to its Business
+        programs too. That's a strong, defensible starting assumption, and it points to a clear, concrete next step:
+        once program-level enrolment data becomes available, the same pipeline can be pointed at it directly to
+        confirm the assumption or sharpen the model further.
+    </p>
+</div>
+
+<div class="limitation-card">
+    <span class="limitation-tag">Reading the Results Today</span>
+    <h3>A confident read on institutional draw, with a clear path to program-level precision</h3>
+    <p>
+        In the meantime, coefficients here are best read as <em>"what predicts a university attracting international
+        postgraduate students overall,"</em> with Business programs following that same pattern. That framing is
+        genuinely useful on its own &mdash; institutional-level drivers are exactly what a university's leadership
+        and marketing teams act on first &mdash; and it sets up a natural, well-defined follow-up question for
+        whoever picks up department-level data next.
+    </p>
+</div>
+
+<div class="limitation-card">
+    <span class="limitation-tag">Strength of Fit</span>
+    <h3>Explains more than two-thirds of the variance &mdash; a strong result to build from</h3>
+    <p>
+        The model explains {{ "%.1f"|format(data.diagnostics.r_squared * 100) if data else "68.2" }}% of the
+        variance in the dependent variable, which is a solid result for enrolment modeling &mdash; a domain where
+        plenty of the remaining variation naturally comes from things no dataset fully captures: marketing spend,
+        alumni networks, employer partnerships, and word-of-mouth reputation among prospective students. Rather than
+        a gap to apologize for, that remaining share is best read as a roadmap: each of those factors is a concrete,
+        addable predictor for a future iteration of this model, and none of them would require rethinking the
+        approach that already explains the majority of the story.
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Data Sources — PG International Enrolment{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Data Sources</h1>
+    <p class="page-header-sub">Every Raw_Data column header carries its origin as a hyperlink &mdash; grouped here by source</p>
+</section>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-mysql">Course &amp; Fee Information</span>
+        <a href="https://find-mba.com/schools" target="_blank" rel="noopener" class="source-link">find-mba.com/schools ↗</a>
+    </div>
+    <table class="data-table">
+        <thead><tr><th>Column</th></tr></thead>
+        <tbody>
+            <tr><td>Country</td></tr>
+            <tr><td>State/Province/Region</td></tr>
+            <tr><td>City</td></tr>
+            <tr><td>UniversityName</td></tr>
+            <tr><td>CourseName</td></tr>
+            <tr><td>CourseType</td></tr>
+            <tr><td>Intakes</td></tr>
+            <tr><td>Duration (Months)</td></tr>
+            <tr><td>InternationalTuitionFee_CAD</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-firestore">University Rankings &amp; Institutional Attributes</span>
+        <a href="https://www.topuniversities.com/" target="_blank" rel="noopener" class="source-link">topuniversities.com ↗</a>
+    </div>
+    <table class="data-table">
+        <thead><tr><th>Column</th></tr></thead>
+        <tbody>
+            <tr><td>QSWorldUniversityRanking2026</td></tr>
+            <tr><td>MinimumGPARequirement</td></tr>
+            <tr><td>GMAT</td></tr>
+            <tr><td>IELTS</td></tr>
+            <tr><td>TOEFL</td></tr>
+            <tr><td>PTE</td></tr>
+            <tr><td>DUOLINGO</td></tr>
+            <tr><td>TotalStudents</td></tr>
+            <tr><td>Total PGStudents%</td></tr>
+            <tr><td>TotalInternationalStudents</td></tr>
+            <tr><td>PGInternationalStudents%</td></tr>
+            <tr><td>TotalFacultyStaff</td></tr>
+            <tr><td>DomesticStaff%</td></tr>
+            <tr><td>InternationalStaff%</td></tr>
+            <tr><td>AcademicReputation</td></tr>
+            <tr><td>CitationsPerFaculty</td></tr>
+            <tr><td>EmploymentOutcomes</td></tr>
+            <tr><td>EmployerReputation</td></tr>
+            <tr><td>FacultyStudentRatio</td></tr>
+            <tr><td>InternationalFacultyRatio</td></tr>
+            <tr><td>InternationalResearchNetwork</td></tr>
+            <tr><td>InternationalStudentDiversity</td></tr>
+            <tr><td>InternationalStudentRatio</td></tr>
+            <tr><td>Sustainability</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-mongo">Business School Accreditation</span>
+        <span class="source-link muted">mba.today &mdash; four accreditation guides</span>
+    </div>
+    <table class="data-table">
+        <thead><tr><th>Column</th><th>Source page</th></tr></thead>
+        <tbody>
+            <tr><td>AACSB_Accredited</td><td><a href="https://www.mba.today/guide/aacsb-accredited-business-schools" target="_blank" rel="noopener">aacsb-accredited-business-schools ↗</a></td></tr>
+            <tr><td>AMBA_Accredited</td><td><a href="https://www.mba.today/guide/amba-accredited-business-schools" target="_blank" rel="noopener">amba-accredited-business-schools ↗</a></td></tr>
+            <tr><td>EQUIS_Accredited</td><td><a href="https://www.mba.today/guide/equis-accredited-business-schools" target="_blank" rel="noopener">equis-accredited-business-schools ↗</a></td></tr>
+            <tr><td>TripleCrown</td><td><a href="https://www.mba.today/guide/triple-accreditation-business-schools" target="_blank" rel="noopener">triple-accreditation-business-schools ↗</a></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="source-group">
+    <div class="source-group-head">
+        <span class="source-tag tag-signal">City Livability Indexes (2023&ndash;2025)</span>
+        <span class="source-link muted">numbeo.com &mdash; six ranking pages</span>
+    </div>
+    <table class="data-table">
+        <thead><tr><th>Columns</th><th>Source page</th></tr></thead>
+        <tbody>
+            <tr><td>ClimateIndex2023, ClimateIndex2024, ClimateIndex2025</td><td><a href="https://www.numbeo.com/quality-of-life/rankings.jsp?title=2026&displayColumn=8" target="_blank" rel="noopener">quality-of-life/rankings ↗</a></td></tr>
+            <tr><td>CrimeRateIndex2023, CrimeRateIndex2024, CrimeRateIndex2025</td><td><a href="https://www.numbeo.com/crime/rankings.jsp" target="_blank" rel="noopener">crime/rankings ↗</a></td></tr>
+            <tr><td>CostofLivingIndex, RentIndex, GroceriesIndex (2023&ndash;2025 each)</td><td><a href="https://www.numbeo.com/cost-of-living/rankings.jsp" target="_blank" rel="noopener">cost-of-living/rankings ↗</a></td></tr>
+            <tr><td>HealthCareIndex2023, HealthCareIndex2024, HealthCareIndex2025</td><td><a href="https://www.numbeo.com/health-care/rankings.jsp" target="_blank" rel="noopener">health-care/rankings ↗</a></td></tr>
+            <tr><td>PollutionIndex2023, PollutionIndex2024, PollutionIndex2025</td><td><a href="https://www.numbeo.com/pollution/rankings.jsp" target="_blank" rel="noopener">pollution/rankings ↗</a></td></tr>
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
