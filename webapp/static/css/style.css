@@ -218,6 +218,7 @@ main { max-width: 1600px; margin: 0 auto; padding: 40px; }
 .chart-wrap.h-md { height: 420px; }
 .chart-wrap.h-tall { height: 560px; }
 .chart-wrap.h-tall canvas, .chart-wrap.h-md canvas { max-width: 100%; }
+.chart-interpretation { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin: 14px 0 0; max-width: 820px; }
 
 /* ── Tables ──────────────────────────────────────────────────────── */
 

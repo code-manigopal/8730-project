@@ -119,6 +119,7 @@
     <div class="chart-wrap h-tall">
         <canvas id="coefChart"></canvas>
     </div>
+    <p class="chart-interpretation">Bars extending right (green) increase predicted enrolment; bars extending left (red) decrease it. Bar length reflects effect size on the sqrt(y) scale, not statistical confidence &mdash; a long bar with a wide interval can be less certain than it looks, which is why the 95% confidence intervals in the Predictor Detail table below matter alongside this chart.</p>
 </section>
 
 <section class="panel two-col">
@@ -127,17 +128,27 @@
         <div class="chart-wrap h-md">
             <canvas id="fitChart"></canvas>
         </div>
+        <p class="chart-interpretation">Points on the dashed line are perfect predictions. The model tracks well up to roughly 6,000 students, then increasingly underpredicts the handful of very large outlier universities &mdash; a known tradeoff of fitting the bulk of the distribution well rather than chasing extreme outliers.</p>
     </div>
     <div>
         <h2 class="panel-title"><span class="eyebrow">03</span> Residual Spread</h2>
         <div class="chart-wrap h-md">
             <canvas id="residChart"></canvas>
         </div>
+        <p class="chart-interpretation">Checks homoscedasticity: residuals should scatter randomly around zero with no funnel or curve pattern. The visible downward drift at higher fitted values suggests mild heteroscedasticity, which is exactly why this model uses HC3 robust standard errors rather than assuming constant error variance.</p>
     </div>
 </section>
 
 <section class="panel">
-    <h2 class="panel-title"><span class="eyebrow">04</span> Predictor Detail</h2>
+    <h2 class="panel-title"><span class="eyebrow">04</span> Q-Q Plot of Residuals</h2>
+    <div class="chart-wrap h-md">
+        <canvas id="qqChart"></canvas>
+    </div>
+    <p class="chart-interpretation">Points close to the red line indicate approximately normal residuals. The middle of the distribution tracks the line closely; both tails (especially the upper tail) deviate above it, meaning a handful of universities have larger positive residuals than a normal distribution would predict &mdash; consistent with the same large-outlier universities visible in the Model Fit chart above.</p>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title"><span class="eyebrow">05</span> Predictor Detail</h2>
     <div class="table-toggle">
         <button class="toggle-btn active" data-target="sig-table">Significant ({{ data.significant_predictors|length }})</button>
         <button class="toggle-btn" data-target="nonsig-table">Non-significant ({{ data.non_significant_predictors|length }})</button>
@@ -173,10 +184,11 @@
 </section>
 
 <section class="panel">
-    <h2 class="panel-title"><span class="eyebrow">05</span> Dependent Variable Shape</h2>
+    <h2 class="panel-title"><span class="eyebrow">06</span> Dependent Variable Shape</h2>
     <div class="chart-wrap h-md">
         <canvas id="dvChart"></canvas>
     </div>
+    <p class="chart-interpretation">Raw enrolment counts are right-skewed (many small universities, a few very large ones), which violates OLS's normality assumption. The sqrt transform pulls the large values in and spreads out the small ones, producing an approximately symmetric distribution suitable for the regression &mdash; this is why every coefficient in this model is on the sqrt(y) scale, not the raw headcount scale.</p>
 </section>
 
 <script id="results-data" type="application/json">{{ data | tojson }}</script>

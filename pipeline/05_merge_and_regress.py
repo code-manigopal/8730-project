@@ -228,6 +228,7 @@ print(model.summary())
 import json
 from datetime import datetime, timezone
 from geo_utils import get_city_coords
+from scipy import stats as scipy_stats
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CORE FIT ARTIFACTS — computed once, reused by every section below
@@ -236,6 +237,11 @@ from geo_utils import get_city_coords
 fitted = model.fittedvalues
 residuals = model.resid
 predicted_actual_scale = fitted ** 2  # back-transform sqrt(y) -> y
+
+# Q-Q plot data: theoretical normal quantiles vs. ordered residual quantiles,
+# plus the reference line's slope/intercept (osl fit) — same as scipy's
+# probplot, just returned as raw arrays for the dashboard to draw itself.
+(qq_theoretical, qq_sample), (qq_slope, qq_intercept, _) = scipy_stats.probplot(residuals, dist="norm")
 
 coef_table = pd.DataFrame({
     "predictor": model.params.index,
@@ -417,6 +423,12 @@ dashboard_data = {
         "dv_distribution": {
             "raw": y_clean.tolist(),
             "sqrt": y_sqrt.round(3).tolist(),
+        },
+        "qq_plot": {
+            "theoretical": qq_theoretical.round(3).tolist(),
+            "sample": qq_sample.round(3).tolist(),
+            "line_slope": float(qq_slope),
+            "line_intercept": float(qq_intercept),
         },
     },
     "pipeline": {

@@ -99,7 +99,42 @@ function buildCharts(data) {
         },
     });
 
-    // ── 4. DV distribution (raw vs sqrt, two histograms) ─────────────
+    // ── 4. Q-Q plot of residuals (theoretical vs sample quantiles) ──────
+    const qq = data.charts.qq_plot;
+    const qqLineX = [Math.min(...qq.theoretical), Math.max(...qq.theoretical)];
+    const qqLineY = qqLineX.map(x => qq.line_slope * x + qq.line_intercept);
+    new Chart(document.getElementById("qqChart"), {
+        type: "scatter",
+        data: {
+            datasets: [
+                {
+                    label: "Residuals",
+                    data: qq.theoretical.map((t, i) => ({ x: t, y: qq.sample[i] })),
+                    backgroundColor: "rgba(0, 136, 78, 0.35)",
+                    pointRadius: 3,
+                },
+                {
+                    label: "Normal reference",
+                    data: qqLineX.map((x, i) => ({ x, y: qqLineY[i] })),
+                    type: "line",
+                    borderColor: COLORS.negative,
+                    borderDash: [4, 4],
+                    pointRadius: 0,
+                    borderWidth: 1.5,
+                },
+            ],
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: COLORS.muted } } },
+            scales: {
+                x: { title: { display: true, text: "Theoretical Quantiles" }, grid: { color: COLORS.border } },
+                y: { title: { display: true, text: "Sample Quantiles" }, grid: { color: COLORS.border } },
+            },
+        },
+    });
+
+    // ── 5. DV distribution (raw vs sqrt, two histograms) ─────────────
     function histogram(values, binCount) {
         const min = Math.min(...values), max = Math.max(...values);
         const width = (max - min) / binCount || 1;
