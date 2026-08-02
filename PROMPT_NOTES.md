@@ -132,7 +132,7 @@ sequence:
   defensible story on their own (one relational, two different NoSQL
   use cases) without needing a fourth platform that kept blocking access.
 
-## 6. Dashboard build
+## 6. Dashboard build (initial version)
 
 Built as a local Flask app (not deployed, run via `python app.py`),
 styled as a dark analytics-terminal aesthetic (Space Grotesk / Inter /
@@ -176,11 +176,11 @@ Built in stages:
      approach before shipping, since it's more reliable and needs no
      internet dependency on the user's machine.
 
-## 7. Folder reorganization & dashboard additions (this session)
+## 7. Folder reorganization & dashboard additions
 
 Received the real current project zip, which revealed a `data_collection/`
 folder of per-teammate scraping work that hadn't been part of this build
-until now.
+until then.
 
 - Reorganized the flat root folder into `final_data/` (the dataset) and
   `pipeline/` (all ETL/DB/regression scripts) — `webapp/` and
@@ -208,3 +208,86 @@ until now.
      handful of natural-key upsert collisions during the store split —
      not a methodology change, but worth being aware of when quoting
      exact numbers.
+
+## 8. Redesign, interactive feature, deployment, and final deliverables
+
+- **Limitations page rewrite** — restructured as a positively-framed,
+  three-part progression ("Foundation" → "Reading the Results Today" →
+  "Strength of Fit") instead of a list of caveats, same underlying facts.
+  Added a new first card documenting the original 39,807-course worldwide
+  scope, the Cloudflare block encountered scraping QS directly at 10–15
+  parallel workers, and the resulting decision to narrow scope to Business
+  Graduate programs at public universities in developed countries.
+- **Full re-theme to Desjardins' real public brand colors** (green
+  `#00884E`, white/off-white backgrounds) across every page, replacing the
+  dark analytics-terminal look — including a pipeline-stepper nav restyled
+  as pill-shaped switches and a data-table toggle restyled as a segmented
+  control. A hexagon motif (Desjardins' real emblem) was tried on the nav
+  mark and the architecture diagram's nodes, then removed at the user's
+  request in favor of color-only theming.
+- **Font selection went through three rounds**: Poppins → Google Sans Flex
+  (confirmed via search to be genuinely public/open-licensed, unlike the
+  original restricted Google Sans) → settled on **Nunito Sans**, since
+  Desjardins' actual logo typeface resembles TT Chocolates (a paid font),
+  and Nunito Sans's rounded, humanist-geometric character is the closest
+  free match to that warmth. Body font is Inter.
+- **Built the "Build Your Model" interactive feature**: a new
+  `/build-model` page where a visitor selects predictor columns, adds an
+  optional interaction pair, and gets a live server-side refit
+  (`webapp/model_builder.py`) compared against the published model. Design
+  rules: leakage columns never shown at all; one column from each
+  collinear pair shown disabled with a hover explanation; VIF > 10
+  auto-dropped after fitting with an on-screen notice; an
+  auto-generated plain-English research question plus a formal H₁
+  hypothesis, always in correlational ("is associated with") rather than
+  causal language. Backed by a new pipeline step,
+  `06_export_model_snapshot.py`, which bakes the column metadata (category,
+  description, disabled+reason) directly into the exported snapshot JSON
+  so frontend and backend share one source of truth.
+  - Caught and fixed a real chart bug during this build: repeated "Run
+    Model" clicks with different column selections left old bars drawn
+    underneath new ones, because the chart-destroy logic relied on a
+    locally-tracked variable rather than Chart.js's own registry. Fixed
+    with `Chart.getChart(canvas)` before redrawing — verified by running
+    two different selections back-to-back and checking the rendered bar
+    count matched exactly.
+- **Site-wide layout fixes**, prompted by a screenshot showing predictor
+  description text overflowing its card and large empty margins on a wide
+  screen: widened `main` from 1200px to 1600px; rebuilt the predictor
+  checkbox layout from a flexbox row (which doesn't wrap long unbroken
+  identifiers like `InternationalFacultyRatio` without extra rules) to a
+  CSS grid with explicit `overflow-wrap`. Separately, every chart on the
+  site had a tiny hardcoded canvas height left over from earlier
+  iterations; gave each a real container height and added
+  `maintainAspectRatio: false` (without which Chart.js ignores the
+  container and reverts to a fixed aspect ratio) — verified in a real
+  (locally-installed, not CDN, since the build sandbox blocks that
+  domain) Chart.js instance that bars actually render at the new size.
+- **Geography page: attempted an image-based map overlay, then reverted.**
+  Replaced the abstract longitude/latitude bubble chart with the user's
+  actual world-map image and real HTML markers positioned by computed
+  percentage. Calibration was reasoned (not pixel-measured) from the
+  image's visible Pacific seam and sanity-checked against six well-known
+  cities, all landing correctly. In production the image never loaded
+  (broken-image icon, likely a path issue), so the feature was reverted
+  entirely back to the working Chart.js bubble chart rather than debugged
+  further, per explicit request ("no need of map now").
+- **Team page**: added a centered project-title heading above the
+  portrait cards, enlarged photos (96px → 168px) and all card text, widened
+  the grid to use the extra page space, and added a LinkedIn link with
+  icon under each member's email.
+- **Dashboard**: added the previously-missing Q-Q plot of residuals
+  (`scipy.stats.probplot`, exported from `05_merge_and_regress.py`
+  alongside the other chart data) as a new panel, and added a written
+  interpretation paragraph underneath every chart on the page (previously
+  only had a title/subtitle, no explanation of what to read from it).
+- **Deployment prep and live deployment**: added `webapp/Procfile`
+  (`web: gunicorn app:app`) and `webapp/requirements.txt` (flask,
+  gunicorn, pandas, numpy, statsmodels — deliberately excluding
+  mysql-connector-python/firebase-admin/pymongo, since the deployed app
+  never touches those live); updated `app.py` to read the port from
+  Render's `$PORT` environment variable. Confirmed the deployed app needs
+  no database credentials at all — `app.py` and `model_builder.py` only
+  ever read the two committed JSON snapshots, never `os.environ` for
+  anything except the port. Deployed to Render at
+  https://eight730-project.onrender.com/.
